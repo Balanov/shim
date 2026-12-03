@@ -279,6 +279,8 @@ The codebase uses only the Go standard library. See [Architecture](docs/ARCHITEC
 
 - [pact-conformance](https://github.com/Balanov/pact-conformance) — a GitHub Action that verifies a payment trail in CI and ships a badge.
 - [awesome-pact](https://github.com/Balanov/awesome-pact) — implementations, merchants, adapters and writing about verifiable agent payments. Add yours in one line.
+- [running a local LLM on your own PC](https://balanov.pro/local-ai/) - practical page on balanov.pro (in Russian)
+
 ## License
 
 [MIT](LICENSE). Fork it, modify it, embed it, ship it.
