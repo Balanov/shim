@@ -1,10 +1,28 @@
 package session
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/Balanov/shim/internal/provider"
 )
+
+func TestSessionListCountsMessagesLongerThanDefaultScannerBuffer(t *testing.T) {
+	store := New(t.TempDir())
+	if err := store.Append(provider.Message{Role: "user", Content: strings.Repeat("x", 100_000)}); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.Append(provider.Message{Role: "assistant", Content: "done"}); err != nil {
+		t.Fatal(err)
+	}
+	list, err := store.List()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(list) != 1 || list[0].Messages != 2 {
+		t.Fatalf("List reported %+v, want 1 session with 2 messages", list)
+	}
+}
 
 func TestSessionRoundTrip(t *testing.T) {
 	store := New(t.TempDir())

@@ -109,6 +109,7 @@ func (s *Store) List() ([]Info, error) {
 		file, err := os.Open(filepath.Join(s.Dir, e.Name()))
 		if err == nil {
 			scanner := bufio.NewScanner(file)
+			scanner.Buffer(make([]byte, 64*1024), 16<<20)
 			for scanner.Scan() {
 				count++
 			}
