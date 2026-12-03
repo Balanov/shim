@@ -18,6 +18,18 @@
   </p>
 </div>
 
+**The problem.** Every new tool wants its own SDK, its own auth and its own place to keep the prompt, and the wiring ends up deeper than the task.
+
+**What you get.**
+
+- One command line for models, MCP servers and Agent Skills.
+- Natural language instead of API calls - the tool works out the arguments.
+- Local-first: runs against Ollama and other local models, no account needed.
+- Zero dependencies - one small static binary.
+- Skills are plain files - the prompt is versioned next to your code.
+- MCP and Skills in the same session, with no glue code.
+
+
 <div align="center">
   <img src="docs/readme/demo.gif" alt="SHIM documented CLI example: a Russian request becomes an allowlisted discovery command, followed by confirmation and a tools command" width="100%">
   <p><sub>The documented CLI flow from <a href="#two-ways-to-use-it">“Two ways to use it”</a>. Natural language becomes an allowlisted command; mutating commands require confirmation.</sub></p>
