@@ -28,7 +28,7 @@ Shim — крошечный локальный AI‑harness для термин�
 Скачайте бинарник из [Releases](https://github.com/Balanov/shim/releases) или установите через Go 1.25+:
 
 ```sh
-go install github.com/Balanov/shim/cmd/shim@v0.1.0
+go install github.com/Balanov/shim/cmd/shim@v0.1.2
 shim setup
 shim
 ```
@@ -80,5 +80,7 @@ shim run --yes "исправь тесты и проверь результат"
 Shim не является песочницей ОС. Shell и MCP работают с правами пользователя; для недоверенного кода используйте контейнер или VM.
 
 Полная документация, сравнение и ограничения — в [README.md](README.md). Архитектура — в [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+**Следите за проектом.** [Поставьте звезду](https://github.com/Balanov/shim), если харнесс работает · [Релизы](https://github.com/Balanov/shim/releases) · [История изменений](CHANGELOG.md) · [Сайт](https://balanov.pro/shim/)
 
 [MIT](LICENSE): форкайте, меняйте и публикуйте свои версии.
