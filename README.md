@@ -14,7 +14,7 @@
     <a href="https://github.com/Balanov/shim/actions/workflows/ci.yml"><img src="https://github.com/Balanov/shim/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
     <a href="https://github.com/Balanov/shim/releases/latest"><img src="https://img.shields.io/github/v/release/Balanov/shim" alt="Latest release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
-    <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.25%2B-00ADD8?logo=go&logoColor=white" alt="Go 1.25+"></a>
+    <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.25%2B-00ADD8?logo=go&logoColor=white" alt="Go 1.25+"></a> <a href="https://github.com/Balanov/shim"><img src="https://img.shields.io/github/stars/Balanov/shim?style=social" alt="GitHub stars"></a>
   </p>
 </div>
 
@@ -73,7 +73,7 @@ On PowerShell, use `.\shim.exe` when running the binary from the current directo
 Go 1.25+:
 
 ```sh
-go install github.com/Balanov/shim/cmd/shim@v0.1.0
+go install github.com/Balanov/shim/cmd/shim@v0.1.2
 shim setup
 ```
 
@@ -88,6 +88,8 @@ go build -trimpath -ldflags="-s -w" -o shim ./cmd/shim
 ```
 
 Windows also has `scripts/build.ps1`; Unix has `scripts/build.sh`.
+
+**Track it.** [Star the repository](https://github.com/Balanov/shim) if the harness does its job · [Releases](https://github.com/Balanov/shim/releases) · [Changelog](CHANGELOG.md) · [Website](https://balanov.pro/shim/)
 
 ## Two ways to use it
 
