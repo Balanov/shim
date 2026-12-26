@@ -44,3 +44,22 @@ func TestDiscoverLoadAndInstall(t *testing.T) {
 		t.Fatalf("install failed: %v %+v", err, installed)
 	}
 }
+
+func TestParseToleratesByteOrderMark(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "dirname")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(dir, "SKILL.md")
+	content := "\ufeff---\r\nname: bom-skill\r\ndescription: Saved with a BOM\r\n---\r\nBody\r\n"
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	skill, err := Parse(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if skill.Name != "bom-skill" || skill.Description != "Saved with a BOM" {
+		t.Fatalf("frontmatter ignored after BOM: %+v", skill)
+	}
+}
