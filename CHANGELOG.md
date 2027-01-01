@@ -11,6 +11,12 @@
 - A resumed session sends the system prompt again. It is built fresh on every run and the stored messages follow it, so `--resume` no longer runs without the workspace path, AGENTS.md and the skills list. The session file stays append-only.
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- A `SKILL.md` saved with a UTF-8 byte order mark keeps its frontmatter. Previously the BOM hid the opening `---`, so the skill's `name` and `description` were ignored and it was listed under its directory name with no description.
+
 ## 0.1.0 — 2026-11-02
 
 Initial public release.

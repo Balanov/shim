@@ -82,7 +82,12 @@ func Parse(path string) (Skill, error) {
 	lineNo := 0
 	for scanner.Scan() {
 		lineNo++
-		line := strings.TrimSpace(scanner.Text())
+		text := scanner.Text()
+		if lineNo == 1 {
+			// Editors on Windows commonly save UTF-8 files with a byte order mark.
+			text = strings.TrimPrefix(text, "\ufeff")
+		}
+		line := strings.TrimSpace(text)
 		if lineNo == 1 && line == "---" {
 			frontmatter = true
 			continue
